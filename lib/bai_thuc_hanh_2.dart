@@ -174,7 +174,7 @@ class CameraPlaceholderPage extends StatelessWidget {
   }
 }
 
-// BƯỚC 3: Thiết kế Form thu thập thông tin người dùng an toàn
+
 class UserFormPage extends StatefulWidget {
   const UserFormPage({super.key});
 
