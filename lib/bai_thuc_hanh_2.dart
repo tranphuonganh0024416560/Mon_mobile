@@ -34,9 +34,9 @@ class _MainHomePageState extends State<MainHomePage> {
 
 
   final List<Widget> _pages = const [
-    UserFormPage(), // Trang chủ: Form nhập liệu (Bước 3)
-    TravelTabPage(), // Tìm kiếm: TabBar du lịch (Bước 2)
-    CameraPlaceholderPage(), // Chụp ảnh
+    UserFormPage(),
+    TravelTabPage(),
+    CameraPlaceholderPage(),
   ];
 
   @override
@@ -239,7 +239,7 @@ class _UserFormPageState extends State<UserFormPage> {
             TextButton(
               onPressed: () {
                 Navigator.pop(context);
-                // Xóa dữ liệu form sau khi xác nhận
+
                 _formKey.currentState!.reset();
                 _hoController.clear();
                 _tenController.clear();
@@ -310,7 +310,7 @@ class _UserFormPageState extends State<UserFormPage> {
             ),
             const SizedBox(height: 16),
 
-            // Nhóm RadioButton chọn Giới tính (Nam/Nữ)
+
             const Text('Giới tính:', style: TextStyle(fontSize: 16)),
             Row(
               children: [
