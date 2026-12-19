@@ -29,10 +29,6 @@ class BaiThucHanh4App extends StatelessWidget {
   }
 }
 
-// ============================================================================
-// TẦNG API & MODEL KẾT QUẢ XÁC THỰC
-// ============================================================================
-
 class AuthResult {
   final bool success;
   final String message;
@@ -50,11 +46,9 @@ class ApiService {
   static const String _authBaseUrl =
       'http://restapi.adequateshop.com/api/authaccount';
 
-  /// Bật true để cho phép đăng ký/đăng nhập mô phỏng khi endpoint gốc trả 404.
-  /// Đổi về false nếu muốn kiểm tra đúng cảnh báo lỗi 404 từ server.
+
   static const bool _fallbackOn404 = true;
 
-  /// Bước 1: Gửi GET lấy fact ngẫu nhiên và trích xuất trường 'fact'
   static Future<String?> getRandomFact() async {
     try {
       final response = await http
@@ -88,7 +82,6 @@ class ApiService {
     }
   }
 
-  /// Bước 3a: Đăng ký POST
   static Future<AuthResult> registerAPI({
     required String name,
     required String email,
@@ -107,7 +100,6 @@ class ApiService {
     );
   }
 
-  /// Bước 3b: Đăng nhập POST
   static Future<AuthResult> loginAPI({
     required String email,
     required String password,
@@ -149,7 +141,7 @@ class ApiService {
             data = decoded;
           }
         } on FormatException {
-          // Một số server trả HTML/text khi lỗi (như 404 Not Found), bỏ qua để xử lý statusCode bên dưới.
+          
         }
       }
 
@@ -219,10 +211,6 @@ class ApiService {
     }
   }
 }
-
-// ============================================================================
-// BƯỚC 2: FACTSCREEN (FUTUREBUILDER)
-// ============================================================================
 
 class FactScreen extends StatefulWidget {
   const FactScreen({super.key});
@@ -354,10 +342,6 @@ class _FactScreenState extends State<FactScreen> {
     );
   }
 }
-
-// ============================================================================
-// BƯỚC 3: LOGINSCREEN & REGISTERSCREEN
-// ============================================================================
 
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
